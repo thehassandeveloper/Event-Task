@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roberto - Hotel & Resort HTML Template</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1ec6c6;
+            --dark-blue: #1a2940;
+            --light-gray: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .top-bar {
+            background: var(--dark-blue);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--dark-blue) !important;
+        }
+        
+        .nav-link {
+            color: #333 !important;
+            margin: 0 15px;
+            font-weight: 500;
+        }
+        
+        .btn-book {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 5px;
+            border: none;
+        }
+        
+        .hero-section {
+            background-image: url(https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170);
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 56px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .hero-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .btn-discover {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .booking-form {
+            background: white;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: -50px;
+            border-radius: 10px;
+        }
+        
+        .booking-form input, .booking-form select {
+            border: 1px solid #ddd;
+            padding: 12px;
+            border-radius: 5px;
+        }
+        
+        .btn-check {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+        }
+        
+        .welcome-section {
+            padding: 80px 0;
+        }
+        
+        .welcome-section h2 {
+            font-size: 36px;
+            font-weight: bold;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+        
+        .welcome-images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .welcome-images img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .welcome-images img:first-child {
+            grid-row: span 2;
+            height: 100%;
+        }
+        
+        .services-section {
+            padding: 60px 0;
+            background: var(--light-gray);
+        }
+        
+        .service-card {
+            text-align: center;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-card i {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .room-section {
+            padding: 80px 0;
+        }
+        
+        .room-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .room-card img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .room-content {
+            padding: 30px;
+            background: var(--dark-blue);
+            color: white;
+        }
+        
+        .testimonial-section {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+        }
+        
+        .testimonial-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .blog-section {
+            padding: 80px 0;
+        }
+        
+        .blog-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: white;
+        }
+        
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .blog-content {
+            padding: 20px;
+        }
+        
+        .cta-section {
+            background: url(https://images.unsplash.com/photo-1444084316824-dc26d6657664?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1170);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .footer {
+            background: var(--dark-blue);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer h5 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .footer a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <i class="fas fa-phone"></i> +12 345 678 9101
+                </div>
+                <div class="col-md-6 text-end">
+                    <i class="fab fa-facebook"></i>
+                    <i class="fab fa-twitter ms-3"></i>
+                    <i class="fab fa-instagram ms-3"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="https://preview.colorlib.com/theme/roberto/img/core-img/logo.png" alt=""></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Rooms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Pages</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">News</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                    <li class="nav-item"><button class="btn btn-book">Book Now</button></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <p>AWAY FROM MONOTONOUS LIFE</p>
+            <h1>Welcome To Roberto</h1>
+            <button class="btn-discover">Discover More</button>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="booking-form">
+            <div class="row g-3">
+                <div class="col-md-2">
+                    <label class="form-label">Check In</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Check Out</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Room</label>
+                    <select class="form-control">
+                        <option>1 Room</option>
+                        <option>2 Rooms</option>
+                        <option>3 Rooms</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Adult</label>
+                    <select class="form-control">
+                        <option>2 Adults</option>
+                        <option>3 Adults</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Children</label>
+                    <select class="form-control">
+                        <option>0 Children</option>
+                        <option>1 Child</option>
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button class="btn-check">Check</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="welcome-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h5 style="color: var(--primary-color); text-transform: uppercase; letter-spacing: 2px;">WELCOME TO</h5>
+                    <h2>Welcome To<br>Roberto Hotel Luxury</h2>
+                    <p>With over 340 hotels worldwide, NH Hotel Group offers a wide variety of hotels catering for a perfect stay no matter where your destination.</p>
+                    <p><strong>Manager:</strong> Marten Carlson</p>
+                    <img src="https://preview.colorlib.com/theme/roberto/img/core-img/signature.png" alt="">
+                </div>
+                <div class="col-md-6">
+                    <div class="welcome-images">
+                        <img src="	https://preview.colorlib.com/theme/roberto/img/bg-img/15.jpg" alt="">
+                        <img src="	https://preview.colorlib.com/theme/roberto/img/bg-img/13.jpg" alt="">
+                        <img src="	https://preview.colorlib.com/theme/roberto/img/bg-img/14.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-2 col-6">
+                    <div class="service-card">
+                        <i class="fas fa-car"></i>
+                        <h6>Transportation</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="service-card">
+                        <i class="fas fa-concierge-bell"></i>
+                        <h6>Roomservice</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="service-card">
+                        <i class="fas fa-spa"></i>
+                        <h6>Spa Relaxation</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="service-card">
+                        <i class="fas fa-utensils"></i>
+                        <h6>Restaurant</h6>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="service-card">
+                        <i class="fas fa-cocktail"></i>
+                        <h6>Bar & Drink</h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="room-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="room-card">
+                        <img src="https://preview.colorlib.com/theme/roberto/img/bg-img/17.jpg" alt="">
+                        <div class="room-content">
+                            <p style="color: var(--primary-color); text-transform: uppercase;">ROOM PACKAGES</p>
+                            <h3>Starting Price<br>Starting $152</h3>
+                            <button class="btn-discover mt-3">Discover Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="room-card">
+                        <img src="https://preview.colorlib.com/theme/roberto/img/bg-img/16.jpg" alt="">
+                        <div class="room-content">
+                            <p style="color: var(--primary-color); text-transform: uppercase;">ROOM PACKAGES</p>
+                            <h3>Starting Price<br>Starting $152</h3>
+                            <button class="btn-discover mt-3">Discover Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-5">
+                    <div class="testimonial-card">
+                        <img src="https://preview.colorlib.com/theme/roberto/img/bg-img/10.jpg" alt="">
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <p style="color: var(--primary-color); text-transform: uppercase; letter-spacing: 2px;">TESTIMONIALS</p>
+                    <h2 style="color: var(--dark-blue); font-weight: bold;">Our Guests Love Us</h2>
+                    <p>"Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem."</p>
+                    <p><strong>Marten Carlson</strong><br>CEO at Carlson Inc.</p>
+                    <div>
+                        <span class="text-warning">★★★★★</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-section">
+        <div class="container">
+            <h2 class="text-center mb-5" style="color: var(--dark-blue); font-weight: bold;">Latest News & Event</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="blog-card">
+                        <img src="https://preview.colorlib.com/theme/roberto/img/bg-img/2.jpg" alt="">
+                        <div class="blog-content">
+                            <p class="text-muted">15 MARCH 2024 - BY ADMIN</p>
+                            <h5>Learn How To Motivate Yourself</h5>
+                            <p>How many free autoresponders have you tried? And how many emails did you get through using them?</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="blog-card">
+                        <img src="https://preview.colorlib.com/theme/roberto/img/bg-img/3.jpg" alt="">
+                        <div class="blog-content">
+                            <p class="text-muted">15 MARCH 2024 - BY ADMIN</p>
+                            <h5>What If Let You Run The Hubble</h5>
+                            <p>My point here is that if you have no clue for the answers above you probably are not operating a followup.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="blog-card">
+                        <img src="	https://preview.colorlib.com/theme/roberto/img/bg-img/4.jpg" alt="">
+                        <div class="blog-content">
+                            <p class="text-muted">15 MARCH 2024 - BY ADMIN</p>
+                            <h5>Six Pack Abs The Big Picture</h5>
+                            <p>Some good steps to take to ensure you are getting what you need out of a autoresponder include…</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Contact us now!</h2>
+            <p>Contact (+12) 345- 678- 9101 to book directly or for advice</p>
+            <button class="btn-discover">Contact Now</button>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <h4>Roberto</h4>
+                    <p>+12 345-678-9101</p>
+                    <p>info@roberto.com</p>
+                    <p>Dubai I Emirates I WPOI <br>PO Box 121212</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Our Blog</h5>
+                    <a href="#">All you want to know about industrial laws in one place.</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Links</h5>
+                    <a href="#">Home</a>
+                    <a href="#">About us</a>
+                    <a href="#">Services</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Subscribe Newsletter</h5>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-book">→</button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom text-center d-flex justify-content-between">
+                <p>Copyright ©2024 All rights reserved | Made with ❤ by Colorlib</p>
+                <div class="social-icons d-flex">
+                    <a href="#"><i class="fab fa-facebook d-flex"></i></a>
+                    <a href="#"><i class="fab fa-twitter d-flex"></i></a>
+                    <a href="#"><i class="fab fa-instagram d-flex"></i></a>
+                    <a href="#"><i class="fab fa-linkedin d-flex"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
